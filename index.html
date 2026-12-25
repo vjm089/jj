@@ -1406,7 +1406,7 @@
             height: 30px;
         }
     }
-</style><meta content="Julius Joss – Sportpsychologie und mentales Einzelcoaching für ambitionierte Sportler und Profis, online oder persönlich." name="description"/><link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+</style><meta content="Julius Joss – Sportpsychologische Betreuung für ambitionierte Sportler und Profis, online oder persönlich." name="description"/><link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <!-- Seitennavigation am rechten Rand -->
 <style id="section-index-style">
     .section-index {
@@ -2095,14 +2095,45 @@ header { max-width: 1180px; margin-inline: auto; background: #fff; padding-inlin
 <style id="hero-phone-style">
 .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:10px; }
 .hero-actions .button,.hero-actions .hero-phone { margin:0; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:12px 19px; font-size:15px; line-height:1.2; }
-.hero-actions .hero-phone { gap:8px; border:1px solid #153d2e; color:#153d2e; background:#fff; white-space:nowrap; }
-.hero-actions .hero-phone[href]:hover { background:#edf1e9; }
+.hero-actions .button,.hero-actions .hero-phone { border:1px solid #153d2e; color:#153d2e; background:transparent; border-radius:3px; box-shadow:none; }
+.hero-actions .hero-phone { gap:8px; white-space:nowrap; }
+.hero-actions .button,.hero-actions .hero-phone { transition:background .25s ease,color .25s ease,border-color .25s ease; }
+.hero-actions .button:hover,.hero-actions .hero-phone:hover { background:#153d2e; color:#fff; border-color:#153d2e; box-shadow:none; }
 @media(max-width:767px) { .hero-actions .button,.hero-actions .hero-phone { padding:12px 14px; } }
 </style>
 <style id="unnumbered-services">
 #leistungen .service summary { grid-template-columns: minmax(0,1fr) 24px; }
 #leistungen .service-topics, #leistungen .service p { padding-left: 0; }
 @media (max-width:767px) { #leistungen .service summary { grid-template-columns: minmax(0,1fr) 18px; } }
+</style>
+<style id="scroll-track-fill">
+.coaching-track { --track-fill: 0%; }
+@media (min-width:768px) {
+ .coaching-track:before { height: 3px; top: 4.5px; border-radius: 2px; background: linear-gradient(to right,#153d2e 0 var(--track-fill),#d5e0d2 var(--track-fill) 100%); }
+}
+@media (max-width:767px) {
+ .coaching-track li:not(:last-child):after { width: 3px; left: 3.5px; border-radius: 2px; background: linear-gradient(to bottom,#153d2e 0 var(--segment-fill,0%),#d5e0d2 var(--segment-fill,0%) 100%); }
+}
+.coaching-track li:before { background: #b3c5b0; transition: background .25s ease; }
+.coaching-track li.track-reached:before { background: #153d2e; }
+@media (prefers-reduced-motion:reduce) {
+ .coaching-track li:before { transition:none; }
+}
+</style>
+<style id="contact-direct">
+.contact-direct a { display:inline-block; padding:6px 0; overflow-wrap:anywhere; }
+.contact-direct a:hover { color:#b4d1b7; }
+</style>
+<style id="einheitliche-abstaende">
+/* Einheitliche Abstände und Schriften in allen Bereichen */
+#leistungen, #zusammenarbeit, #ueber, #faq, #kontakt { padding-block: 64px; }
+#leistungen h2, #zusammenarbeit h2, #faq h2, #kontakt h2 { font-weight: 700; letter-spacing: -.045em; margin-top: 16px; }
+.journey-intro { margin-top: 16px; }
+#zusammenarbeit .journey-intro h2 { margin-top: 0; }
+#zusammenarbeit .coaching-track p, #zusammenarbeit .track-note, #faq .faq-list p { font-size: 15px; }
+@media (max-width:767px) {
+  #leistungen, #zusammenarbeit, #ueber, #faq, #kontakt { padding-block: 40px; }
+}
 </style>
 </head>
 <body><div class="progress"></div>
@@ -2131,7 +2162,7 @@ header { max-width: 1180px; margin-inline: auto; background: #fff; padding-inlin
 <path class="ink" pathLength="1" style="--d:0.35s;--s:3.69s" d="M602 202 C581 190 565 222 582 228 Q596 232 607 204 C625 253 611 280 576 267"/>
 <path class="ink" pathLength="1" style="--d:0.18s;--s:4.04s" d="M635 207 Q628 228 635 233 M633 181 l1 1"/>
 <path class="ink" pathLength="1" style="--d:0.3s;--s:4.22s" d="M655 217 C676 220 697 194 676 196 C651 198 642 227 666 230 Q685 235 709 223"/>
-</svg><h1>Julius<br/>Joss.</h1><p>Sportpsychologe · MSc. Psychologie<br/></p><div class="hero-actions"><a class="button" href="#kontakt">Kontakt aufnehmen</a><a class="hero-phone" id="hero-phone" aria-disabled="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2-.6l3 .7a2 2 0 0 1 1.8 2.1z"/></svg><span>Telefonnummer</span></a></div><a class="scrollcue" href="#leistungen">1 / 5</a></div><div class="photo" data-image="portrait.jpg"><img alt="Trainer auf dem Hockeyplatz, von hinten" src="bilder/portrait.jpg"/></div>
+</svg><h1>Julius<br/>Joss.</h1><p>Sportpsychologe i.A. · MSc. Psychologie<br/></p><div class="hero-actions"><a class="hero-phone" href="mailto:juliusfjoss@gmail.com" title="juliusfjoss@gmail.com" aria-label="E-Mail an juliusfjoss@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>E-Mail</span></a><a class="hero-phone" id="hero-phone" href="tel:+436705569529" title="+43 670 5569529" aria-label="Telefon: +43 670 5569529"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2-.6l3 .7a2 2 0 0 1 1.8 2.1z"/></svg><span>Telefon</span></a></div></div><div class="photo" data-image="portrait.jpg"><img alt="Trainer auf dem Hockeyplatz, von hinten" src="bilder/portrait.jpg"/></div>
 </section>
 
 <!-- Abschnitt: leistungen -->
@@ -2140,75 +2171,77 @@ header { max-width: 1180px; margin-inline: auto; background: #fff; padding-inlin
 #leistungen .service-intro { color: #526358; margin: 0 0 24px; }
 #leistungen .service-topics { list-style: none; margin: 0; padding: 0 0 20px 60px; }
 #leistungen .service-topics li { display: flex; align-items: baseline; gap: 12px; padding: 5px 0; font-size: 16px; line-height: 1.55; color: #34483a; }
+#leistungen .topic-description { display: block; font-size: 15px; font-weight: 400; color: #526358; margin-top: 2px; }
+#leistungen .service-topics li strong { font-weight: 600; }
 #leistungen .service-topics li::before { content: "→"; color: #74967b; flex-shrink: 0; }
 #leistungen .service[open] .service-topics { animation: appear .35s ease both; }
 @media (max-width:720px) { #leistungen .service-topics { padding-left: 34px; } }
 </style>
-<div class="eyebrow">1 / Leistungen</div>
+<div class="eyebrow">Leistungen</div>
 <h2>Mentale Flexibilität gezielt entwickeln.</h2>
 <p class="service-intro"></p>
 <details class="service" name="leistungsgruppen">
 <summary><span>Athlet:innen</span><i aria-hidden="true"></i></summary>
 <ul class="service-topics">
-<li>Druck &amp; Fokus</li>
-<li>Emotionsregulation</li>
-<li>Selbstvertrauen &amp; mentale Flexibilität</li>
-<li>Verletzung &amp; Rückkehr</li>
+<li><div><strong>Druck &amp; Fokus</strong><span class="topic-description">Auch unter Druck konzentriert bleiben und die Aufmerksamkeit gezielt steuern.</span></div></li>
+<li><div><strong>Emotionsregulation</strong><span class="topic-description">Emotionen bewusst wahrnehmen und in herausfordernden Situationen konstruktiv damit umgehen.</span></div></li>
+<li><div><strong>Selbstvertrauen &amp; mentale Flexibilität</strong><span class="topic-description">Vertrauen in die eigenen Fähigkeiten stärken und flexibel auf Veränderungen reagieren.</span></div></li>
+<li><div><strong>Verletzung &amp; Rückkehr</strong><span class="topic-description">Verletzungsphasen mental bewältigen und die Rückkehr in den Sport vorbereiten.</span></div></li>
 </ul>
 </details>
 <details class="service" name="leistungsgruppen">
 <summary><span>Teams</span><i aria-hidden="true"></i></summary>
 <ul class="service-topics">
-<li>Kommunikation &amp; Zusammenhalt</li>
-<li>Rollenklarheit</li>
-<li>Gemeinsame Leistungsentwicklung</li>
+<li><div><strong>Kommunikation &amp; Zusammenhalt</strong><span class="topic-description">Den Austausch im Team verbessern und gegenseitiges Vertrauen stärken.</span></div></li>
+<li><div><strong>Rollenklarheit</strong><span class="topic-description">Aufgaben, Erwartungen und Verantwortlichkeiten im Team klären.</span></div></li>
+<li><div><strong>Gemeinsame Leistungsentwicklung</strong><span class="topic-description">Gemeinsame Ziele definieren und als Team gezielt daran arbeiten.</span></div></li>
 </ul>
 </details>
 <details class="service" name="leistungsgruppen">
 <summary><span>Coaches</span><i aria-hidden="true"></i></summary>
 <ul class="service-topics">
-<li>Führung &amp; Kommunikation</li>
-<li>Umgang mit Leistungsdruck</li>
-<li>Reflexion der eigenen Trainerrolle</li>
+<li><div><strong>Führung &amp; Kommunikation</strong><span class="topic-description">Den eigenen Führungsstil weiterentwickeln und klar kommunizieren.</span></div></li>
+<li><div><strong>Umgang mit Leistungsdruck</strong><span class="topic-description">Mit eigenen Erwartungen und Drucksituationen im Traineralltag umgehen.</span></div></li>
+<li><div><strong>Reflexion der eigenen Trainerrolle</strong><span class="topic-description">Das eigene Handeln reflektieren und die Trainerrolle bewusst gestalten.</span></div></li>
 </ul>
 </details>
 <details class="service" name="leistungsgruppen">
 <summary><span>Eltern</span><i aria-hidden="true"></i></summary>
 <ul class="service-topics">
-<li>Umgang mit Leistungsdruck</li>
-<li>Unterstützung junger Athlet:innen</li>
-<li>Kommunikation im sportlichen Umfeld</li>
+<li><div><strong>Umgang mit Leistungsdruck</strong><span class="topic-description">Erwartungen reflektieren und zusätzlichen Druck auf das eigene Kind vermeiden.</span></div></li>
+<li><div><strong>Unterstützung junger Athlet:innen</strong><span class="topic-description">Kinder und Jugendliche in ihrer sportlichen und persönlichen Entwicklung begleiten.</span></div></li>
+<li><div><strong>Kommunikation im sportlichen Umfeld</strong><span class="topic-description">Den Austausch mit Kindern, Trainer:innen und Vereinen konstruktiv gestalten.</span></div></li>
 </ul>
 </details>
 </section>
 
 <!-- Abschnitt: zusammenarbeit -->
-<section id="zusammenarbeit"><div class="eyebrow">2 / Zusammenarbeit</div><div class="journey-intro"><h2>Ihr Weg. Unser gemeinsames Ziel.</h2><p>Ich verbinde psychologisches Fachwissen mit persönlicher Erfahrung im Leistungssport. Gemeinsam entwickeln wir mentale Fähigkeiten, die Sie in Ihrem sportlichen Alltag weiterbringen.</p></div><ol class="coaching-track"><li><span>Erstgespräch</span><p>Kennenlernen und Verstehen.</p></li><li><span>Zielsetzung</span><p>Gemeinsam Klarheit schaffen.</p></li><li><span>Zusammenarbeit</span><p>Mentale Fähigkeiten entwickeln.</p></li><li><span>Umsetzten</span><p>Im entscheidenden Moment anwenden</p></li></ol><p class="track-note">Persönlich oder onlinen. Individuell auf Sie abgestimmt.</p>
+<section id="zusammenarbeit"><div class="eyebrow">Zusammenarbeit</div><div class="journey-intro"><h2>Ihr Weg. Unser gemeinsames Ziel.</h2><p>Ich verbinde psychologisches Fachwissen mit persönlicher Erfahrung im Leistungssport. Gemeinsam entwickeln wir mentale Fähigkeiten, die Sie in Ihrem sportlichen Alltag weiterbringen.</p></div><ol class="coaching-track"><li><span>Erstgespräch</span><p>Kennenlernen und Verstehen.</p></li><li><span>Zielsetzung</span><p>Gemeinsam Klarheit schaffen.</p></li><li><span>Zusammenarbeit</span><p>Mentale Fähigkeiten entwickeln.</p></li><li><span>Umsetzen</span><p>Im entscheidenden Moment anwenden.</p></li></ol><p class="track-note">Persönlich oder online. Individuell auf Sie abgestimmt.</p>
 </section>
 
 <!-- Abschnitt: ueber -->
 <section class="journey" id="ueber">
-  <div class="eyebrow">3 / Mein Weg</div>
+  <div class="eyebrow">Mein Weg</div>
   <div class="journey-row">
     <div class="journey-photo"><img alt="Hockeymannschaft im Kreis" loading="lazy" src="bilder/hockey.jpg"/></div>
     <div class="journey-copy"><h2>Athlet</h2><p>Seit über 25 Jahren begleitet mich Hockey. Ich kenne die Chancen, den Druck und die Rückschläge des Leistungssports aus eigener Erfahrung.</p><ul></ul></div>
   </div>
   <div class="journey-row reverse">
-    <div class="journey-copy"><h2>Coach</h2><p>Als Trainer begleite ich Athletinnen und Athleten in ihrer sportlichen und persönlichen Entwicklung. Seit üer 10 Jahren als Trainer im Kinder und Jugenbereich sowie im Leistungsport.</p><ul></ul></div>
+    <div class="journey-copy"><h2>Coach</h2><p>Als Trainer begleite ich Athletinnen und Athleten in ihrer sportlichen und persönlichen Entwicklung. Seit über 10 Jahren bin ich als Trainer im Kinder- und Jugendbereich sowie im Leistungssport tätig.</p><ul></ul></div>
     <div class="journey-photo"><img alt="Trainer im Gespräch mit Spielern" loading="lazy" src="bilder/trainer.jpg"/></div>
   </div>
   <div class="journey-row person-row">
     <div class="journey-photo"><img alt="Trainer im Hockey-Austria-Trikot am Spielfeld" loading="lazy" src="bilder/nationaltrainer.jpg"/></div>
-    <div class="journey-copy"><h2>Person</h2><p>Meine praktische Erfahrung verbinde ich mit psychologischem Fachwissen</p><ul><li>Master in Psychologie</li><li>Sportpsychologe i.A.</li></ul></div>
+    <div class="journey-copy"><h2>Person</h2><p>Meine praktische Erfahrung verbinde ich mit psychologischem Fachwissen.</p><ul><li>Master in Psychologie</li><li>Sportpsychologe i.A.</li></ul></div>
   </div>
 </section>
 
 <!-- Abschnitt: faq -->
-<section id="faq"><div class="faq-layout"><div><div class="eyebrow">4 / FAQ</div><h2>Gut zu wissen.</h2><p>Antworten auf die wichtigsten Fragen rund um unsere Zusammenarbeit.</p><a class="faq-link" href="#kontakt">Schreiben Sie mir gerne. ↗</a></div><div class="faq-list"><details><summary>Ab welchem Alter ist ein Coaching möglich?</summary><p></p></details><details><summary>Wie läuft das Erstgespräch ab?</summary><p>Im persönlichen Gespräch lernen wir uns kennen und schauen gemeinsam, ob eine Zusammenarbeit für beide Seiten passt. Dabei erhalten Sie einen Einblick in meine Arbeitsweise und den möglichen Ablauf unserer Zusammenarbeit.</p></details><details><summary>Ist das Coaching auch online möglich?</summary><p>Die Zusammenarbeit ist sowohl online als auch persönlich möglich.</p></details><details><summary>Wie viele Sitzungen sind sinnvoll?</summary><p>Die Anzahl der Sitzungen richtet sich nach Ihrem individuellen Anliegen, Ihren Bedürfnissen und Zielen. Gemeinsam schauen wir, welcher zeitliche Rahmen für Sie sinnvoll ist, und passen diesen bei Bedarf im Laufe unserer Zusammenarbeit an.</p></details><details><summary>Werden die Inhalte unserer Gespräche vertraulich behandelt?</summary><p>Ja. Die Inhalte unserer Gespräche werden vertraulich behandelt. Informationen werden grundsätzlich nur mit Ihrem ausdrücklichen Einverständnis an Dritte, beispielsweise Eltern, Trainer:innen oder Vereine, weitergegeben, sofern keine gesetzliche Verpflichtung dazu besteht.</p></details></div></div>
+<section id="faq"><div class="faq-layout"><div><div class="eyebrow">FAQ</div><h2>Gut zu wissen.</h2><p>Antworten auf die wichtigsten Fragen rund um unsere Zusammenarbeit.</p></div><div class="faq-list"><details><summary>Ab welchem Alter ist eine Zusammenarbeit möglich?</summary><p>Es gibt keine Altersgrenze. Ob eine Zusammenarbeit zum jeweiligen Alter und Anliegen passt, klären wir gemeinsam im Erstgespräch.</p></details><details><summary>Wie läuft das Erstgespräch ab?</summary><p>Im persönlichen Gespräch lernen wir uns kennen und schauen gemeinsam, ob eine Zusammenarbeit für beide Seiten passt. Dabei erhalten Sie einen Einblick in meine Arbeitsweise und den möglichen Ablauf unserer Zusammenarbeit.</p></details><details><summary>Ist die Zusammenarbeit auch online möglich?</summary><p>Ja, Sie können zwischen online und persönlich wählen.</p></details><details><summary>Wie viele Sitzungen sind sinnvoll?</summary><p>Die Anzahl der Sitzungen richtet sich nach Ihrem individuellen Anliegen, Ihren Bedürfnissen und Zielen. Gemeinsam schauen wir, welcher zeitliche Rahmen für Sie sinnvoll ist, und passen diesen bei Bedarf im Laufe unserer Zusammenarbeit an.</p></details><details><summary>Werden die Inhalte unserer Gespräche vertraulich behandelt?</summary><p>Ja. Die Inhalte unserer Gespräche werden vertraulich behandelt. Informationen werden grundsätzlich nur mit Ihrem ausdrücklichen Einverständnis an Dritte, beispielsweise Eltern, Trainer:innen oder Vereine, weitergegeben, sofern keine gesetzliche Verpflichtung dazu besteht.</p></details><details><summary>Was kostet eine Einheit?</summary><p> 110 € pro Einheit a 50 min. <br/>Sozialtarife sind in Einzelfällen möglich.</p></details></div></div>
 </section>
 
 <!-- Abschnitt: kontakt -->
-<section class="contact" id="kontakt"><div class="split"><div><div class="eyebrow" style="color:#b4d1b7">5 / Kontakt</div><h2>Ich freue mich, Sie kennenzulernen.</h2><p>Schreiben Sie mir gerne für ein persönliches Erstgespräch.</p></div><form id="contact"><label>Ihr Name<input autocomplete="name" name="name" required=""/></label><label>E-Mail<input autocomplete="email" name="email" required="" type="email"/></label><label>Telefonnummer (optional)<input autocomplete="tel" name="phone" type="tel" inputmode="tel"/></label><label>Ihre Nachricht<textarea name="message" required="" rows="4"></textarea></label><button class="button" type="submit">Kontakt aufnehmen ↗</button><p id="status" role="status" style="font-size:14px"></p><small>Prototyp: Es werden noch keine Nachrichten versendet.</small></form></div>
+<section class="contact" id="kontakt"><div class="split"><div><div class="eyebrow" style="color:#b4d1b7">Kontakt</div><h2>Ich freue mich, Sie kennenzulernen.</h2><p>Schreiben Sie mir gerne für ein persönliches Erstgespräch.</p><p class="contact-direct"><a href="tel:+436705569529">+43 670 5569529</a><br/><a href="mailto:juliusfjoss@gmail.com">juliusfjoss@gmail.com</a></p></div><form id="contact"><label>Ihr Name<input autocomplete="name" name="name" required=""/></label><label>E-Mail<input autocomplete="email" name="email" required="" type="email"/></label><label>Telefonnummer (optional)<input autocomplete="tel" name="phone" type="tel" inputmode="tel"/></label><label>Ihre Nachricht<textarea name="message" required="" rows="4"></textarea></label><button class="button" type="submit">Kontakt aufnehmen ↗</button><p id="status" role="status" style="font-size:14px"></p><small>Beim Absenden öffnet sich Ihr E-Mail-Programm mit der vorbereiteten Nachricht.</small></form></div>
 </section>
 </main>
 <footer class="site-footer"><div class="footer-top"><a class="footer-brand" href="#start"><svg aria-hidden="true" viewbox="0 0 100 100"><path d="M20 20 H48 L37 65 Q30 85 12 70 M55 20 H83 L72 65 Q65 85 47 70" fill="none" stroke="currentColor" stroke-linecap="square" stroke-width="7"></path></svg><span><strong>Julius Joss</strong><small>Sportpsychologie</small></span></a><div class="footer-links"><a href="#leistungen">Leistungen</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></div></div><div class="footer-bottom"><span>© 2026 Julius Joss</span><span class="legal-links"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div>
@@ -2216,15 +2249,11 @@ header { max-width: 1180px; margin-inline: auto; background: #fff; padding-inlin
 
 <!-- Kontaktformular, Scroll-Effekte und Animationen -->
 <script>
-// Eigene Telefonnummer hier eintragen, inklusive Landesvorwahl.
-const PHONE = '';
-const phoneLink = document.getElementById('hero-phone');
-if (PHONE.trim()) { phoneLink.querySelector('span').textContent = PHONE; phoneLink.href = 'tel:' + PHONE.replace(/[^+0-9]/g, ''); phoneLink.removeAttribute('aria-disabled'); }
-const EMAIL = '';
+const EMAIL = 'juliusfjoss@gmail.com';
 document.getElementById('contact').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); if (!EMAIL) {
     document.getElementById('status').textContent = 'Die Kontaktadresse ist noch nicht eingerichtet. Es wurde nichts versendet.';
     return;
-} location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Coaching-Anfrage von ' + f.get('name')) + '&body=' + encodeURIComponent(f.get('message') + '\n\nE-Mail: ' + f.get('email') + (f.get('phone') ? '\nTelefonnummer: ' + f.get('phone') : '')); });
+} document.getElementById('status').textContent = 'Bitte senden Sie die Nachricht in Ihrem E-Mail-Programm ab. Falls sich keines öffnet, schreiben Sie an ' + EMAIL + '.'; location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Anfrage von ' + f.get('name')) + '&body=' + encodeURIComponent(f.get('message') + '\n\nE-Mail: ' + f.get('email') + (f.get('phone') ? '\nTelefonnummer: ' + f.get('phone') : '')); });
 const progress = document.querySelector('.progress');
 addEventListener('scroll', () => { progress.style.width = (100 * scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) + '%'; }, { passive: true });
 if ('IntersectionObserver' in window) {
@@ -2303,5 +2332,38 @@ else
     m.addListener(() => set(false)); })();
 </script>
 
+<script>
+(() => {
+ const track = document.querySelector('.coaching-track');
+ if (!track) return;
+ const steps = [...track.children];
+ const mobile = matchMedia('(max-width:767px)');
+ const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+ const clamp = v => Math.max(0, Math.min(1,v));
+ let frame = 0;
+ function update() {
+   frame = 0;
+   const r = track.getBoundingClientRect();
+   const start = innerHeight * .85;
+   const end = innerHeight * .35;
+   const distance = mobile.matches ? Math.max(1,steps.at(-1).offsetTop - steps[0].offsetTop) : 0;
+   const progress = reduced.matches ? 1 : clamp((start-r.top)/(start-end+distance));
+   track.style.setProperty('--track-fill', (progress*100)+'%');
+   steps.forEach((step,i) => {
+     const pos = mobile.matches ? (step.offsetTop-steps[0].offsetTop)/Math.max(1,distance) : i/(steps.length-1);
+     step.classList.toggle('track-reached',progress >= pos);
+     if(i<steps.length-1) {
+       const next = mobile.matches ? (steps[i+1].offsetTop-steps[0].offsetTop)/Math.max(1,distance) : (i+1)/(steps.length-1);
+       step.style.setProperty('--segment-fill',clamp((progress-pos)/Math.max(.0001,next-pos))*100+'%');
+     }
+   });
+ }
+ function queue(){ if(!frame) frame=requestAnimationFrame(update); }
+ addEventListener('scroll',queue,{passive:true});
+ addEventListener('resize',queue);
+ reduced.addEventListener('change',queue);
+ update();
+})();
+</script>
 </body>
 </html>
