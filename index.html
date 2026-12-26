@@ -2150,6 +2150,10 @@ header { max-width: 1180px; margin-inline: auto; background: #fff; padding-inlin
 <!-- Abschnitt: leistungen -->
 <section class="services" id="leistungen">
 <style>
+#leistungen .service, #leistungen .service:last-child { border: 0; }
+#leistungen .service summary { margin-inline: -16px; padding-inline: 16px; border-radius: 10px; transition: background-color .2s ease, color .2s ease; }
+#leistungen .service summary:focus-visible { background: #edf2ee; }
+@media (hover:hover) { #leistungen .service summary:hover { background: #edf2ee; color: #426d4c; } }
 #leistungen .service-intro { color: #526358; margin: 0 0 24px; }
 #leistungen .service-topics { list-style: none; margin: 0; padding: 0 0 20px 60px; }
 #leistungen .service-topics li { display: flex; align-items: baseline; gap: 12px; padding: 5px 0; font-size: 16px; line-height: 1.55; color: #34483a; }
