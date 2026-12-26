@@ -269,7 +269,10 @@
         height: 3px;
         background: #729b78;
         z-index: 20;
-        width: 0;
+        width: 100%;
+        transform: scaleX(0);
+        transform-origin: left center;
+        will-change: transform;
     }
 
     .reveal {
@@ -2108,11 +2111,18 @@ header { max-width: 1180px; margin-inline: auto; background: #fff; padding-inlin
 </style>
 <style id="scroll-track-fill">
 .coaching-track { --track-fill: 0%; }
+.coaching-track .segment-fill { pointer-events: none; }
+@media (min-width:768px) { .coaching-track .segment-fill { display: none; } }
 @media (min-width:768px) {
  .coaching-track:before { height: 3px; top: 4.5px; border-radius: 2px; background: linear-gradient(to right,#153d2e 0 var(--track-fill),#d5e0d2 var(--track-fill) 100%); }
 }
 @media (max-width:767px) {
- .coaching-track li:not(:last-child):after { width: 3px; left: 3.5px; border-radius: 2px; background: linear-gradient(to bottom,#153d2e 0 var(--segment-fill,0%),#d5e0d2 var(--segment-fill,0%) 100%); }
+ .coaching-track li:not(:last-child):after { width: 3px; left: 3.5px; border-radius: 2px; background: #d5e0d2; }
+ .coaching-track .segment-fill { display: block; position: absolute; z-index: 1; left: 3.5px; top: 11px; bottom: -6px; width: 3px; border-radius: 2px; background: #153d2e; transform: scaleY(0); transform-origin: center top; will-change: transform; }
+ .coaching-track li:before { z-index: 2; }
+ /* Header ist deckend weiß: Unschärfe wäre unsichtbar, kostet beim Scrollen aber Leistung */
+ header { -webkit-backdrop-filter: none; backdrop-filter: none; }
+ body { background-attachment: scroll; }
 }
 .coaching-track li:before { background: #b3c5b0; transition: background .25s ease; }
 .coaching-track li.track-reached:before { background: #153d2e; }
@@ -2240,8 +2250,6 @@ document.getElementById('contact').addEventListener('submit', e => { e.preventDe
     document.getElementById('status').textContent = 'Die Kontaktadresse ist noch nicht eingerichtet. Es wurde nichts versendet.';
     return;
 } document.getElementById('status').textContent = 'Bitte senden Sie die Nachricht in Ihrem E-Mail-Programm ab. Falls sich keines öffnet, schreiben Sie an ' + EMAIL + '.'; location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Anfrage von ' + f.get('name')) + '&body=' + encodeURIComponent(f.get('message') + '\n\nE-Mail: ' + f.get('email') + (f.get('phone') ? '\nTelefonnummer: ' + f.get('phone') : '')); });
-const progress = document.querySelector('.progress');
-addEventListener('scroll', () => { progress.style.width = (100 * scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) + '%'; }, { passive: true });
 if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
         e.target.classList.add('visible');
@@ -2253,17 +2261,20 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sections = [...document.querySelectorAll('main section[id]:not(#erfahrung)')];
 const links = [...document.querySelectorAll('nav a[href^="#"]')];
 const pics = [...document.querySelectorAll('.wide img,.journey-photo img,.hero .photo img')];
-function update() { let current = sections[0].id; for (const sec of sections) {
+let shownSection = '', updateFrame = 0;
+function queueUpdate() { if (!updateFrame)
+    updateFrame = requestAnimationFrame(update); }
+function update() { updateFrame = 0; let current = sections[0].id; for (const sec of sections) {
     if (sec.getBoundingClientRect().top <= innerHeight * .38)
         current = sec.id;
-} links.forEach(a => { const on = a.hash === '#' + current; a.classList.toggle('active', on); if (on)
+} if (current !== shownSection) { shownSection = current; links.forEach(a => { const on = a.hash === '#' + current; a.classList.toggle('active', on); if (on)
     a.setAttribute('aria-current', 'location');
 else
-    a.removeAttribute('aria-current'); }); if (!reduced && innerWidth > 720)
+    a.removeAttribute('aria-current'); }); } if (!reduced && innerWidth > 720)
     pics.forEach(im => { const r = im.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight)
         im.style.setProperty('--shift', Math.max(-r.height * .12, Math.min(r.height * .12, (innerHeight / 2 - r.top - r.height / 2) * .25)) + 'px'); }); }
-addEventListener('scroll', update, { passive: true });
-addEventListener('resize', update);
+addEventListener('scroll', queueUpdate, { passive: true });
+addEventListener('resize', queueUpdate);
 update();
 if ('IntersectionObserver' in window) {
     const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
@@ -2318,37 +2329,74 @@ else
     m.addListener(() => set(false)); })();
 </script>
 
+<!-- Fortschrittsbalken und Weg mit vier Punkten -->
 <script>
 (() => {
+ const bar = document.querySelector('.progress');
  const track = document.querySelector('.coaching-track');
- if (!track) return;
  const steps = [...track.children];
  const mobile = matchMedia('(max-width:767px)');
+ const touch = matchMedia('(pointer:coarse)');
  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
  const clamp = v => Math.max(0, Math.min(1,v));
- let frame = 0;
- function update() {
-   frame = 0;
-   const r = track.getBoundingClientRect();
-   const start = innerHeight * .85;
-   const end = innerHeight * .35;
-   const distance = mobile.matches ? Math.max(1,steps.at(-1).offsetTop - steps[0].offsetTop) : 0;
-   const progress = reduced.matches ? 1 : clamp((start-r.top)/(start-end+distance));
-   track.style.setProperty('--track-fill', (progress*100)+'%');
-   steps.forEach((step,i) => {
-     const pos = mobile.matches ? (step.offsetTop-steps[0].offsetTop)/Math.max(1,distance) : i/(steps.length-1);
-     step.classList.toggle('track-reached',progress >= pos);
-     if(i<steps.length-1) {
-       const next = mobile.matches ? (steps[i+1].offsetTop-steps[0].offsetTop)/Math.max(1,distance) : (i+1)/(steps.length-1);
-       step.style.setProperty('--segment-fill',clamp((progress-pos)/Math.max(.0001,next-pos))*100+'%');
-     }
-   });
+ const fills = steps.slice(0,-1).map(step => {
+   const fill = document.createElement('i');
+   fill.className = 'segment-fill';
+   fill.setAttribute('aria-hidden','true');
+   return step.appendChild(fill);
+ });
+ let frame = 0, last = 0, pageLength = 1, trackStart = 0, trackLength = 1, positions = [];
+ let barNow = null, trackNow = null, barDrawn = -1, trackDrawn = -1;
+
+ // Maße nur bei Größenänderungen lesen, nicht bei jedem Scroll-Schritt
+ function measure() {
+   const root = document.documentElement;
+   const view = root.clientHeight; // bleibt gleich, wenn die Adressleiste ein- oder ausfährt
+   const first = steps[0].offsetTop;
+   const distance = mobile.matches ? Math.max(1,steps.at(-1).offsetTop-first) : 0;
+   pageLength = Math.max(1,root.scrollHeight-innerHeight);
+   trackStart = track.getBoundingClientRect().top + scrollY - view*.85;
+   trackLength = view*.5 + distance;
+   positions = steps.map((step,i) => mobile.matches ? (step.offsetTop-first)/distance : i/(steps.length-1));
+   trackDrawn = -1;
+   queue();
  }
- function queue(){ if(!frame) frame=requestAnimationFrame(update); }
+ function draw() {
+   if (barNow !== barDrawn) {
+     barDrawn = barNow;
+     bar.style.transform = 'scaleX('+barNow+')';
+   }
+   if (trackNow !== trackDrawn) {
+     trackDrawn = trackNow;
+     if (!mobile.matches) track.style.setProperty('--track-fill',trackNow*100+'%');
+     steps.forEach((step,i) => step.classList.toggle('track-reached',trackNow >= positions[i]));
+     if (mobile.matches) fills.forEach((fill,i) => {
+       fill.style.transform = 'scaleY('+clamp((trackNow-positions[i])/Math.max(.0001,positions[i+1]-positions[i]))+')';
+     });
+   }
+ }
+ function tick(time) {
+   frame = 0;
+   const barGoal = clamp(scrollY/pageLength);
+   const trackGoal = reduced.matches ? 1 : clamp((scrollY-trackStart)/trackLength);
+   // Handys melden das Scrollen in groben Schritten: weich nachziehen. Am Laptop direkt folgen.
+   const smooth = (mobile.matches || touch.matches) && !reduced.matches && barNow !== null;
+   const share = smooth ? 1-Math.exp(-(last ? Math.min(64,time-last) : 16)/80) : 1;
+   const follow = (now,goal) => share === 1 || Math.abs(goal-now) < .0005 ? goal : now+(goal-now)*share;
+   barNow = follow(barNow,barGoal);
+   trackNow = follow(trackNow,trackGoal);
+   draw();
+   if (barNow !== barGoal || trackNow !== trackGoal) { last = time; queue(); }
+   else last = 0;
+ }
+ function queue(){ if(!frame) frame=requestAnimationFrame(tick); }
  addEventListener('scroll',queue,{passive:true});
- addEventListener('resize',queue);
+ addEventListener('resize',measure);
+ addEventListener('load',measure);
  reduced.addEventListener('change',queue);
- update();
+ // Höhe ändert sich auch durch nachgeladene Bilder und aufgeklappte Fragen
+ if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+ measure();
 })();
 </script>
 </body>
